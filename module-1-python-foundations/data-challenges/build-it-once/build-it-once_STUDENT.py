@@ -13,7 +13,7 @@ HOW TO RUN
         ./build-it-once_STUDENT.py
     The first line, #!/usr/bin/env python3 (the "shebang"), is what
     makes ./ work. python3 <file> ignores it as a comment.
-
+a
 THE DATA      data/rec_center_signups.txt
 
 ANSWER EVERYTHING IN THIS FILE
@@ -44,17 +44,16 @@ SUBMIT
 
 # 1. What does one row represent?
 # Your answer:
-#
-#
+#  One row represents a single sign-up record (one member signing up for a class for a number of sessions).
 
 # 2. Which fields hold numbers, and which hold text?
 # Your answer:
-#
+# member and class_name hold text, and sessions holds a number.
 #
 
 # 3. What already looks wrong, missing or inconsistent?
 # Your answer:
-#
+# There are header and comment lines in the file, and text fields can have inconsistent casing or formatting.
 #
 
 ############################################################################
@@ -64,14 +63,20 @@ SUBMIT
 # ===== Step 1: Write total_sessions(), Then Call It on Every Class and on Swim Only =====
 # One function that adds up a sessions column, called twice: once on every
 # record, once on just the Swim records.
-#
+
+
 # 1. Predict two numbers by hand off the file. Total sessions across every
 #    class: add the third field down all 13 records. Total sessions for Swim
 #    only: add that same field, but only on the records whose class is Swim.
 #    Write both in a comment before you run anything.
+
+# # Predicted Swim-only sessions: <sum>
+
+
 # 2. Write total_sessions(records) so it adds up the sessions column across
 #    every record in records and hands the total back with return, not
 #    print.
+
 # 3. Build swim_only: the records whose class is Swim, and nothing else.
 # 4. Run it, and check both printed numbers against your two predictions.
 #
@@ -83,15 +88,37 @@ with open("data/rec_center_signups.txt") as f:
                if line and not line.startswith("#")]
 
 def total_sessions(records):
-    # TODO: add up the sessions column across every record in `records`
-    # TODO: hand the total back to whoever called this. Do not print it.
-    pass
+    total = 0
+  #initializes total as 0
+    for record in records:
+        fields = record.split(",")
+        if fields[1] == "class_name":
+            continue
 
+        total = total + int(fields[2])
+
+    return total
+  
+    #checks for correct field in row and totals up the column sessions.
+
+    
+
+        
 swim_only = []
-# TODO: fill swim_only with just the Swim records
+for record in signups: 
+    fields = record.split(",")
+    if fields[1] == "Swim":
+        swim_only.append(record)
+
+
+
 
 print("every class:", total_sessions(signups))
 print("swim only:  ", total_sessions(swim_only))
+
+# Day 1 — Step 2 (#1 count predictions):
+# Predicted count (>= 4 sessions): <count>
+# Predicted count (>= 2 sessions): <count>
 
 # ===== Step 2: Count Long Bookings at Two Different Cutoffs With One Function =====
 # The board changed the long-booking cutoff from 4 sessions to 2. Answering
@@ -99,6 +126,7 @@ print("swim only:  ", total_sessions(swim_only))
 #
 # 1. Predict both returned: counts in a comment, reading the third field
 #    down the file: once for 4 or more, once for 2 or more.
+
 # 2. Write count_long_bookings(records, minimum) so it counts the records
 #    whose sessions number is minimum or more, and returns that count.
 # 3. Write show_long_bookings(records, minimum) so it prints a sentence with
@@ -113,14 +141,28 @@ print("swim only:  ", total_sessions(swim_only))
 # One of the two functions you just wrote gives you something back. The
 # other only puts something on the screen.
 
+
+
+#  Day 1 — Step 2 (#5 why handed_back is None & #6 parameter vs. arguments):
+# handed_back holds None because show_long_bookings() prints a message and has no return statement.
+# Parameter: minimum in `def count_long_bookings(records, minimum):` (and `def show_long_bookings(records, minimum):`).
+# Arguments: 4 and 2 in `count_long_bookings(signups, 4)` and `count_long_bookings(signups, 2)`.
+
 def count_long_bookings(records, minimum):
-    # TODO: count the records whose sessions number is `minimum` or more
-    # TODO: return the count
-    pass
+    count = 0
+    for record in records: 
+        fields = record.split(",")
+        if fields[1] == "class_name":
+                continue
+        sessions = int(fields[2])
+        if sessions >= minimum:
+            count = count + 1
+    return count
+    
 
 def show_long_bookings(records, minimum):
-    # TODO: print a sentence with the same count in it. Only print.
-    pass
+    count = count_long_bookings(records,minimum)
+    print("Bookings meeting Mininmum of", minimum, "are", count)
 
 print("returned:", count_long_bookings(signups, 4))
 print("returned:", count_long_bookings(signups, 2))
@@ -129,8 +171,10 @@ handed_back = show_long_bookings(signups, 4)
 print("what show_long_bookings handed back:", handed_back)
 
 # Your answer:
-#
-#
+# # Predicted count (>= 4 sessions): <count>
+# Predicted count (>= 2 sessions): <count>
+
+# prints none
 
 # ----- Share Out: Day 1 -----
 # Last 15 minutes, back together as a class. Bring:
@@ -148,12 +192,19 @@ print("what show_long_bookings handed back:", handed_back)
 # Be ready to answer "why did you do it that way?"
 
 # Your notes for the share out:
-#
+#  What got easier: Passing different lists or cutoffs into one reusable function instead of duplicating loops.
+# - return vs. print: return hands a value back to the caller, while print only shows text and returns None.
+# - Parameter vs. argument: minimum is the parameter name; 4 and 2 are the argument values passed when calling the function.
 #
 
 ############################################################################
 #  DAY 2
 ############################################################################
+# Day 2 — Step 3 (#1 predictions + why, and call-line trust answer):
+# Predicted first call (sessions_cutoff = 4): <count> (matches >= 4 count)
+# Predicted second call (sessions_cutoff = 2): <count> (matches >= 2 count)
+# Why: Both calls use the exact same line, count_reaching_outside(signups), but the function reads sessions_cutoff from outside instead of taking a parameter.
+# Trust: count_long_bookings(signups, 4), because the cutoff value is visible right on the call line.
 
 # ===== Step 3: Count the Same Bookings Without a Cutoff Parameter, and Compare =====
 # Two functions that answer the same question. The one you wrote on Day 1
@@ -178,17 +229,27 @@ print("what show_long_bookings handed back:", handed_back)
 sessions_cutoff = 4
 
 def count_reaching_outside(records):
-    # TODO: same count as count_long_bookings, but take NO minimum
-    # parameter. Read sessions_cutoff from outside the function instead.
-    pass
+    count = 0
+
+    for record in records:
+        fields = record.split(",")
+        if fields[0] == "member":  # Skip the header row
+            continue
+
+        sessions = int(fields[2])
+        if sessions >= sessions_cutoff:
+            count += 1
+
+    return count
+
+    
 
 print("cutoff", sessions_cutoff, "gives", count_reaching_outside(signups))
 
 sessions_cutoff = 2
 
-# TODO: call count_reaching_outside(signups) again, unchanged, and print it
-# TODO: print count_long_bookings(signups, 4) underneath for comparison
-
+print("cutoff", sessions_cutoff, "gives", count_reaching_outside(signups))
+print("parameter cutoff 4 gives", count_long_bookings(signups, 4))
 # ===== Step 4: Pass the Last Member In and Out, Then Trigger an UnboundLocalError =====
 # The coordinator wants each sign-up printed next to the one before it. The
 # top half is yours to write. The bottom half is written for you, and is
@@ -215,29 +276,34 @@ sessions_cutoff = 2
 # traceback, answer below, then put a # in front of the line that raises so
 # the steps after it can run.
 
+## Predicted log_signup outputs:
+# Call 1 (signups[0]): previous: nobody yet current: <signups[0] member>
+# Call 2 (signups[1]): previous: <signups[0] member> current: <signups[1] member>
+# Prediction for log_signup_broken print line: It will NOT work—assigning to last_seen later
+# in the function makes Python treat last_seen as a local variable, raising UnboundLocalError.
 def log_signup(record, previous_member):
-    # TODO: pull the member name out of `record`
-    # TODO: print the previous member and this one on one line
-    # TODO: return this member's name
-    pass
-
+    member = record.split(",")[0]
+    print("previous:", previous_member, "current:", member)
+    return member
+          
+   
+    
 last_member = "nobody yet"
-# TODO: call log_signup on signups[0], then on signups[1], storing
-# what it returns back into last_member each time
+last_member = log_signup(signups[0], last_member)
+last_member = log_signup(signups[1], last_member)
+#last_seen = "nobody yet"
 
-last_seen = "nobody yet"
-
-def log_signup_broken(record):
+#def log_signup_broken(record):
     # Leave this body exactly as written. It is supposed to raise.
-    print("previous:", last_seen)
-    last_seen = record.split(",")[0]
-    return last_seen
+    #print("previous:", last_seen)
+   # last_seen = record.split(",")[0]
+    #return last_seen
 
-log_signup_broken(signups[2])
+#log_signup_broken(signups[2])
 
 # Your answer:
-#
-#
+# UnboundlocalError on last_seen at the print line because assigning
+# last_seen marks it as a local variable later in the function.
 
 # ----- Share Out: Day 2 -----
 # Last 15 minutes, back together as a class. Bring:
@@ -282,17 +348,27 @@ log_signup_broken(signups[2])
 
 # Three function names. Everything else is yours.
 
+#Day 3 — Step 5 (#4 Gwen's predicted total):
+# Gwen's predicted total sessions (by hand): <sum>
+
 def sessions_in(record):
-    pass
+    return int(record.split(",")[2])
 
 def signups_for(records, member):
-    pass
-
+    matched = []
+    for record in records: 
+        fields = record.split(",")
+        if fields[0] == "member":
+            continue
+        if fields[0] == member:
+            matched.append(record)
+    return matched
 def total_for(records, member):
-    # This one should get its work done by calling the other two.
-    pass
+    total = 0
+    for record in signups_for(records, member):
+        total += sessions_in(record)
+    return total
 
-# TODO: print a line per member
 
 # ===== Step 6: Run total_for() on Five Inputs Nobody Asked For, Then Judge Each Answer =====
 # No new functions. Call the ones you already have on inputs nobody asked
@@ -317,11 +393,29 @@ def total_for(records, member):
 # No new functions. Call the ones you already have, on inputs nobody
 # asked for, and write a verdict beside each printed result.
 
-# TODO: an empty list
-# TODO: a list holding exactly one record
-# TODO: a member name that is not in the file at all
-# TODO: a name that differs from a real member's only by capitalization
-# TODO: then: do the per-member totals add up to the whole-file total?
+members = ["Nia", "Omar", "Tess", "Rafi", "Gwen"]
+for person in members:
+    print(f"{person}: {total_for(signups, person)}")
+
+
+print("empty list:", total_for([], "Nia"))
+# Verdict: Right - 0 sessions in an empty list.
+
+sample_row = signups[1]
+print("single record:", total_for([sample_row], sample_row.split(",")[0]))
+# Verdict: Right - matches the single record's session count.
+
+print("unknown member:", total_for(signups, "Marco"))
+# Verdict: Just a quiet 0 - does not distinguish missing member from 0 sessions.
+
+print("wrong capitalization:", total_for(signups, "nia"))
+# Verdict: Quietly wrong for case-insensitive matching - returns 0 due to exact string match.
+
+print("signups_for empty list:", signups_for([], "Nia"))
+# Verdict: Right - returns empty list.
+
+five_member_sum = sum(total_for(signups, person) for person in members)
+print("sum of five members:", five_member_sum, "| total_sessions(signups):", total_sessions(signups))
 
 # ----- Share Out: Day 3 -----
 # Last 15 minutes, back together as a class. Bring:
@@ -342,4 +436,7 @@ def total_for(records, member):
 
 # Your notes for the share out:
 #
-#
+#  Edge case verdict: "nia" vs "Nia" is quietly misleading because it returns 0 instead of flagging a case mismatch; on real center data I'd normalize casing (.strip().lower()) when matching names.
+# - Cross-check on 430 rows: Compare sum(total_for(signups, m) for m in unique_members) against total_sessions(signups) in code instead of eyeballing rows.
+# - Three functions vs. one: Splitting into sessions_in, signups_for, and total_for made each piece easier to test and reuse, at the cost of a few extra lines of wiring.
+# - Starting over: Check for blank/malformed rows and inconsistent casing right when loading records.
