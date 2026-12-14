@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """Looks Right. Is It?: see DataChallengeOverview&Steps.md for the steps."""
+#Absolute Path debug.
+#from pathlib import Path
+
+#BASE_DIR = Path(__file__).resolve().parent
+#DATA_FILE = BASE_DIR / "timesheet_hours.csv"
 
 DATA_FILE = "timesheet_hours.csv"  # edit the filepath with the data
 
@@ -117,7 +122,7 @@ for emp in employee_ids:
             name = r["name"]
             rate = r["rate"]
             total = total + r["hours"]
-    if total >= 40:
+    if total > 40:
         owed_overtime = owed_overtime + 1
     pay = weekly_pay(total, rate)
     payroll = payroll + pay
